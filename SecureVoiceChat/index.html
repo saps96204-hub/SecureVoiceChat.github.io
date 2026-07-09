@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Secure Voice Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            color: #c9d1d9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(13, 17, 23, 0.95);
+            border-bottom: 1px solid #30363d;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 32px;
+        }
+
+        .title h1 {
+            font-size: 28px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .title p {
+            font-size: 13px;
+            color: #8b949e;
+            margin-top: 5px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #58a6ff, #79c0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #8b949e;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #58a6ff;
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .feature-card .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #8b949e;
+            line-height: 1.5;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+            border: 2px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            border-color: #58a6ff;
+            box-shadow: 0 0 30px rgba(88, 166, 255, 0.3);
+        }
+
+        .module-card.sender {
+            border-color: #ff9800;
+        }
+
+        .module-card.sender:hover {
+            border-color: #ffb84d;
+            box-shadow: 0 0 30px rgba(255, 152, 0, 0.3);
+        }
+
+        .module-card.receiver {
+            border-color: #2196F3;
+        }
+
+        .module-card.receiver:hover {
+            border-color: #64B5F6;
+            box-shadow: 0 0 30px rgba(33, 150, 243, 0.3);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .module-icon {
+            font-size: 40px;
+        }
+
+        .module-card h3 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .module-desc {
+            color: #8b949e;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .module-features {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .module-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .module-features li {
+            padding: 6px 0;
+            font-size: 13px;
+            color: #8b949e;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.3);
+        }
+
+        .module-features li:last-child {
+            border-bottom: none;
+        }
+
+        .module-features li:before {
+            content: "✓ ";
+            color: #238636;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .launch-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #238636, #2ea043);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(35, 134, 54, 0.4);
+        }
+
+        .launch-btn.orange {
+            background: linear-gradient(135deg, #ff9800, #ffb74d);
+        }
+
+        .launch-btn.orange:hover {
+            box-shadow: 0 8px 16px rgba(255, 152, 0, 0.4);
+        }
+
+        .launch-btn.blue {
+            background: linear-gradient(135deg, #2196F3, #64B5F6);
+        }
+
+        .launch-btn.blue:hover {
+            box-shadow: 0 8px 16px rgba(33, 150, 243, 0.4);
+        }
+
+        .tech-stack {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tech-stack h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .tech-item {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        .tech-item strong {
+            display: block;
+            color: #58a6ff;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            background: rgba(13, 17, 23, 0.95);
+            border-top: 1px solid #30363d;
+            padding: 30px 20px;
+            text-align: center;
+            color: #6e7681;
+            font-size: 12px;
+        }
+
+        .instructions {
+            background: #0d1117;
+            border: 1px solid #238636;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 40px;
+            color: #c9d1d9;
+        }
+
+        .instructions h3 {
+            color: #238636;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #238636;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .module-card {
+                margin-bottom: 20px;
+            }
+
+            .modules {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🔐</div>
+            <div class="title">
+                <h1>Secure Voice Chat</h1>
+                <p>AES-GCM + RSA + HMAC Encryption System</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Hệ Thống Truyền Tin Nhắn Voice An Toàn</h2>
+            <p>
+                Ứng dụng mã hóa thông tin âm thanh sử dụng công nghệ mật mã hiện đại nhất.
+                Đảm bảo an toàn dữ liệu, chứng thực người gửi, và phát hiện tấn công replay.
+            </p>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="icon">🔒</div>
+                <h3>AES-GCM 256-bit</h3>
+                <p>Mã hóa không đối xứng với xác thực dữ liệu</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔑</div>
+                <h3>RSA 2048-bit</h3>
+                <p>Trao đổi khóa an toàn giữa người gửi và người nhận</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">✓</div>
+                <h3>HMAC SHA-256</h3>
+                <p>Xác thực toàn vẹn metadata và chữ ký số</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⏱️</div>
+                <h3>Phát Hiện Replay</h3>
+                <p>Chặn tấn công phát lại tin nhắn cũ</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🕒</div>
+                <h3>Kiểm Soát TTL</h3>
+                <p>Tin nhắn hết hạn sau 5 phút</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>Xác Thực 3 Lớp</h3>
+                <p>Signature + HMAC + Metadata verification</p>
+            </div>
+        </section>
+
+        <section class="instructions">
+            <h3>📋 Hướng Dẫn Sử Dụng</h3>
+            <ol>
+                <li><strong>Chạy server receiver:</strong> Mở receiver.py trước để lắng nghe kết nối</li>
+                <li><strong>Cấu hình IP:</strong> Sửa RECEIVER_IP trong sender.py thành IP của máy nhận</li>
+                <li><strong>Chạy sender:</strong> Mở sender.py, chọn file âm thanh, nhấn "Mã Hóa & Gửi"</li>
+                <li><strong>Nhận tin nhắn:</strong> Receiver tự động nhận và giải mã file</li>
+                <li><strong>Kiểm tra logs:</strong> Xem logs.txt để kiểm tra lịch sử</li>
+            </ol>
+        </section>
+
+        <section class="modules">
+            <div class="module-card sender">
+                <div class="module-header">
+                    <div class="module-icon">📤</div>
+                    <div>
+                        <h3>Sender (Người Gửi)</h3>
+                        <span class="status-badge" id="sender-badge">Dừng</span>
+                    </div>
+                </div>
+
+                <div class="module-desc">
+                    Ứng dụng gửi tin nhắn voice được mã hóa với đầy đủ các lớp bảo mật.
+                </div>
+
+                <div class="module-features">
+                    <ul>
+                        <li>Chọn file âm thanh (WAV, MP3)</li>
+                        <li>Tạo metadata với voice_id độc nhất</li>
+                        <li>Mã hóa AES-GCM với nonce ngẫu nhiên</li>
+                        <li>Ký chữ ký RSA PSS trên metadata</li>
+                        <li>Tính toán HMAC để xác thực</li>
+                        <li>Mã hóa AES key bằng RSA công khai</li>
+                        <li>Gửi 4 file qua socket TCP</li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="launch-btn orange" id="sender-start-btn" onclick="startSender()">
+                        ▶ Chạy Sender
+                    </button>
+                    <button class="launch-btn" style="background: linear-gradient(135deg, #d32f2f, #f44336); display: none;" id="sender-stop-btn" onclick="stopSender()">
+                        ⏹ Dừng Sender
+                    </button>
+                </div>
+            </div>
+
+            <div class="module-card receiver">
+                <div class="module-header">
+                    <div class="module-icon">📥</div>
+                    <div>
+                        <h3>Receiver (Người Nhận)</h3>
+                        <span class="status-badge" id="receiver-badge">Dừng</span>
+                    </div>
+                </div>
+
+                <div class="module-desc">
+                    Ứng dụng nhận và giải mã tin nhắn voice, xác thực toàn vẹn dữ liệu.
+                </div>
+
+                <div class="module-features">
+                    <ul>
+                        <li>Lắng nghe kết nối trên cổng 5000</li>
+                        <li>Nhận 4 file mã hóa từ sender</li>
+                        <li>Kiểm tra xác thực replay attack</li>
+                        <li>Kiểm tra TTL tin nhắn (timeout 5 phút)</li>
+                        <li>Xác thực người nhận đúng</li>
+                        <li>Giải mã AES key bằng RSA riêng tư</li>
+                        <li>Xác thực chữ ký RSA PSS</li>
+                        <li>Kiểm tra HMAC metadata</li>
+                        <li>Giải mã audio AES-GCM</li>
+                        <li>Phát âm thanh tự động</li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="launch-btn blue" id="receiver-start-btn" onclick="startReceiver()">
+                        ▶ Chạy Receiver
+                    </button>
+                    <button class="launch-btn" style="background: linear-gradient(135deg, #d32f2f, #f44336); display: none;" id="receiver-stop-btn" onclick="stopReceiver()">
+                        ⏹ Dừng Receiver
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-stack">
+            <h3>🛠️ Công Nghệ & Thư Viện</h3>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <strong>Python 3.9+</strong>
+                    Runtime
+                </div>
+                <div class="tech-item">
+                    <strong>Tkinter</strong>
+                    GUI Framework
+                </div>
+                <div class="tech-item">
+                    <strong>Cryptography</strong>
+                    Mã hóa
+                </div>
+                <div class="tech-item">
+                    <strong>Socket TCP</strong>
+                    Truyền dữ liệu
+                </div>
+                <div class="tech-item">
+                    <strong>PyGame</strong>
+                    Phát âm thanh
+                </div>
+                <div class="tech-item">
+                    <strong>UUID</strong>
+                    Voice ID duy nhất
+                </div>
+                <div class="tech-item">
+                    <strong>HMAC SHA-256</strong>
+                    Xác thực
+                </div>
+                <div class="tech-item">
+                    <strong>RSA PSS</strong>
+                    Chữ ký số
+                </div>
+            </div>
+        </section>
+
+        <section class="instructions">
+            <h3>⚙️ Cấu Hình Kết Nối</h3>
+            <ol>
+                <li>Tìm IP máy receiver: Chạy <code>ipconfig</code> trên Windows hoặc <code>ifconfig</code> trên Linux</li>
+                <li>Sửa <code>RECEIVER_IP</code> trong sender.py</li>
+                <li>Đảm bảo firewall cho phép port 5000</li>
+                <li>Cả 2 máy phải có file keys trong thư mục Keys/</li>
+            </ol>
+        </section>
+
+        <section class="instructions">
+            <h3>📁 Cấu Trúc Thư Mục</h3>
+            <ol>
+                <li><code>generate_keys.py</code> - Tạo RSA key pairs cho sender & receiver</li>
+                <li><code>sender.py</code> - Ứng dụng gửi tin nhắn voice</li>
+                <li><code>receiver.py</code> - Ứng dụng nhận tin nhắn voice</li>
+                <li><code>Keys/</code> - Lưu trữ RSA keys (sender_public.pem, receiver_public.pem, v.v.)</li>
+                <li><code>encrypted/</code> - Thư mục chứa file được mã hóa</li>
+                <li><code>audio/</code> - Thư mục lưu file âm thanh gốc</li>
+                <li><code>logs.txt</code> - Lịch sử gửi/nhận tin nhắn</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>🔐 Secure Voice Chat Project © 2026 | AES-GCM + RSA + HMAC Encryption</p>
+        <p style="margin-top: 10px; color: #444;">
+            <strong>Tác giả:</strong> Team Security | <strong>Phiên bản:</strong> 1.0
+        </p>
+    </footer>
+
+    <script>
+        const API_BASE = 'http://localhost:5001/api';
+
+        // Auto check status mỗi 2 giây
+        setInterval(updateStatus, 2000);
+
+        async function updateStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/status`);
+                const data = await response.json();
+
+                // Update sender
+                const senderBadge = document.getElementById('sender-badge');
+                const senderStart = document.getElementById('sender-start-btn');
+                const senderStop = document.getElementById('sender-stop-btn');
+
+                if (data.sender_running) {
+                    senderBadge.textContent = '🟢 Chạy';
+                    senderBadge.style.background = '#238636';
+                    senderStart.style.display = 'none';
+                    senderStop.style.display = 'inline-block';
+                } else {
+                    senderBadge.textContent = '🔴 Dừng';
+                    senderBadge.style.background = '#da3633';
+                    senderStart.style.display = 'inline-block';
+                    senderStop.style.display = 'none';
+                }
+
+                // Update receiver
+                const receiverBadge = document.getElementById('receiver-badge');
+                const receiverStart = document.getElementById('receiver-start-btn');
+                const receiverStop = document.getElementById('receiver-stop-btn');
+
+                if (data.receiver_running) {
+                    receiverBadge.textContent = '🟢 Chạy';
+                    receiverBadge.style.background = '#238636';
+                    receiverStart.style.display = 'none';
+                    receiverStop.style.display = 'inline-block';
+                } else {
+                    receiverBadge.textContent = '🔴 Dừng';
+                    receiverBadge.style.background = '#da3633';
+                    receiverStart.style.display = 'inline-block';
+                    receiverStop.style.display = 'none';
+                }
+            } catch (error) {
+                console.log('Không thể kết nối đến server');
+            }
+        }
+
+        async function startSender() {
+            try {
+                const response = await fetch(`${API_BASE}/start-sender`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                alert(data.message);
+                updateStatus();
+            } catch (error) {
+                alert('Lỗi: ' + error.message);
+            }
+        }
+
+        async function stopSender() {
+            try {
+                const response = await fetch(`${API_BASE}/stop-sender`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                alert(data.message);
+                updateStatus();
+            } catch (error) {
+                alert('Lỗi: ' + error.message);
+            }
+        }
+
+        async function startReceiver() {
+            try {
+                const response = await fetch(`${API_BASE}/start-receiver`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                alert(data.message);
+                updateStatus();
+            } catch (error) {
+                alert('Lỗi: ' + error.message);
+            }
+        }
+
+        async function stopReceiver() {
+            try {
+                const response = await fetch(`${API_BASE}/stop-receiver`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                alert(data.message);
+                updateStatus();
+            } catch (error) {
+                alert('Lỗi: ' + error.message);
+            }
+        }
+
+        // Check status khi load page
+        updateStatus();
+    </script>
+</body>
+</html>

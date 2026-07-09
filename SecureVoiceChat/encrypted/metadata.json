@@ -1,0 +1,12 @@
+{
+    "metadata": {
+        "voice_id": "b2582bd0-5b83-4b3b-a6c7-bd5378a1e039",
+        "sender_id": "user_A",
+        "receiver_id": "user_B",
+        "duration": "1s",
+        "format": ".wav",
+        "timestamp": 1783567031.343076,
+        "nonce": "b7b327e103f9402c3000ded3"
+    },
+    "hmac": "6b1ac1a64065af5638474f8c9037394330b6d19ee7af5e578861fc2998f243e2"
+}
